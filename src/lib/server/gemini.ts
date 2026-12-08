@@ -1,6 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_GEMINI_MODEL = "gemini-3.5-flash";
 const UNSUPPORTED_V1_MODELS = new Set([
   "gemini-flash-latest",
   "gemini-flash-lite-latest",
@@ -8,6 +9,8 @@ const UNSUPPORTED_V1_MODELS = new Set([
   "gemini-2.5-flash",
 ]);
 const GEMINI_TIMEOUT_MS = 45000;
+const MAX_RETRY_ATTEMPTS = 3;
+const RETRY_DELAYS_MS = [800, 1600];
 
 export class GeminiServiceError extends Error {
   status: number;
@@ -106,6 +109,32 @@ function extractErrorDetails(err: unknown) {
     combinedLower: combined.toLowerCase(),
     safeLogMessage: sanitizeLogText(combined),
   };
+}
+
+function isRetryableTransientError(err: unknown): boolean {
+  if (err instanceof GeminiServiceError) return false;
+  const details = extractErrorDetails(err);
+  const lower = details.combinedLower;
+  const status = details.status;
+
+  if (
+    status === 503 ||
+    status === 500 ||
+    lower.includes("unavailable") ||
+    lower.includes("overloaded")
+  ) {
+    return true;
+  }
+
+  if (
+    lower.includes("fetch failed") ||
+    details.causeCode === "ECONNRESET" ||
+    details.causeCode === "EAI_AGAIN"
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
 export function mapGeminiError(err: unknown, model?: string): GeminiServiceError {
@@ -215,51 +244,102 @@ export function mapGeminiError(err: unknown, model?: string): GeminiServiceError
   );
 }
 
+function waitMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function generateGroundedJson<T>(prompt: string): Promise<T> {
-  const { ai, model } = getGeminiClient();
+  const { ai, model: primaryModel } = getGeminiClient();
+  const deadline = Date.now() + GEMINI_TIMEOUT_MS;
 
-  let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
-  const timeoutPromise = new Promise<never>((_, reject) => {
-    timeoutHandle = setTimeout(() => {
-      reject(
-        new GeminiServiceError(
-          "انتهت مهلة انتظار استجابة مِراس AI. يرجى المحاولة مرة أخرى.",
-          504
-        )
-      );
-    }, GEMINI_TIMEOUT_MS);
-  });
+  let lastError: unknown;
+  let lastModel = primaryModel;
 
-  try {
-    const response = await Promise.race([
-      ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          systemInstruction: MIRAS_GROUNDING_SYSTEM_INSTRUCTION,
-          responseMimeType: "application/json",
-          temperature: 0.2,
-        },
-      }),
-      timeoutPromise,
-    ]);
-
-    const text = response.text;
-    if (!text || !text.trim()) {
-      console.error("[MIRAS_GEMINI_EMPTY_RESPONSE]", {
-        model,
-        finishReason: response.candidates?.[0]?.finishReason ?? null,
-      });
+  for (let attempt = 0; attempt < MAX_RETRY_ATTEMPTS; attempt++) {
+    const remainingMs = deadline - Date.now();
+    if (remainingMs <= 1500) {
       throw new GeminiServiceError(
-        "لم يُرجع مِراس AI استجابة صالحة. يرجى المحاولة مجدداً.",
-        502
+        "انتهت مهلة انتظار استجابة مِراس AI. يرجى المحاولة مرة أخرى.",
+        504
       );
     }
 
-    return parseGeminiJson<T>(text);
-  } catch (err: unknown) {
-    throw mapGeminiError(err, model);
-  } finally {
-    if (timeoutHandle) clearTimeout(timeoutHandle);
+    const activeModel =
+      attempt === MAX_RETRY_ATTEMPTS - 1
+        ? primaryModel === DEFAULT_GEMINI_MODEL
+          ? FALLBACK_GEMINI_MODEL
+          : DEFAULT_GEMINI_MODEL
+        : primaryModel;
+    lastModel = activeModel;
+
+    let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+    const timeoutPromise = new Promise<never>((_, reject) => {
+      timeoutHandle = setTimeout(() => {
+        reject(
+          new GeminiServiceError(
+            "انتهت مهلة انتظار استجابة مِراس AI. يرجى المحاولة مرة أخرى.",
+            504
+          )
+        );
+      }, remainingMs);
+    });
+
+    try {
+      const response = await Promise.race([
+        ai.models.generateContent({
+          model: activeModel,
+          contents: prompt,
+          config: {
+            systemInstruction: MIRAS_GROUNDING_SYSTEM_INSTRUCTION,
+            responseMimeType: "application/json",
+            temperature: 0.2,
+          },
+        }),
+        timeoutPromise,
+      ]);
+
+      const text = response.text;
+      if (!text || !text.trim()) {
+        console.error("[MIRAS_GEMINI_EMPTY_RESPONSE]", {
+          model: activeModel,
+          attempt: attempt + 1,
+          finishReason: response.candidates?.[0]?.finishReason ?? null,
+        });
+        throw new GeminiServiceError(
+          "لم يُرجع مِراس AI استجابة صالحة. يرجى المحاولة مجدداً.",
+          502
+        );
+      }
+
+      return parseGeminiJson<T>(text);
+    } catch (err: unknown) {
+      lastError = err;
+      const canRetry =
+        attempt < MAX_RETRY_ATTEMPTS - 1 && isRetryableTransientError(err);
+      if (!canRetry) {
+        throw mapGeminiError(err, activeModel);
+      }
+
+      const details = extractErrorDetails(err);
+      const delay = RETRY_DELAYS_MS[attempt] ?? 1000;
+      if (deadline - Date.now() <= delay + 1500) {
+        throw mapGeminiError(err, activeModel);
+      }
+
+      console.warn("[MIRAS_GEMINI_RETRY]", {
+        attempt: attempt + 1,
+        nextAttempt: attempt + 2,
+        model: activeModel,
+        status: details.status ?? null,
+        delayMs: delay,
+        message: details.safeLogMessage,
+      });
+
+      await waitMs(delay);
+    } finally {
+      if (timeoutHandle) clearTimeout(timeoutHandle);
+    }
   }
+
+  throw mapGeminiError(lastError, lastModel);
 }
