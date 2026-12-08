@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    direction: rtl;
+  }
+
+  body {
+    background-color: #f5f7fa;
+    color: #191c1e;
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.material-symbols-filled {
+  font-variation-settings: "FILL" 1;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #191c1e !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-document {
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

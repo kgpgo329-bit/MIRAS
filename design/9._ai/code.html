@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRAS | مِراس — المساعد الذكي مِراس AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B7A56',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#0D4B33',
+        'warning': '#B86214',
+        'on-warning': '#0A0A0A',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#6E3806',
+        'light-primary': '#13294B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D7E3FF',
+        'light-on-primary-container': '#021B3D',
+        'light-secondary': '#0F7A76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F4F2',
+        'light-on-secondary-container': '#003735',
+        'light-tertiary': '#4B5F84',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF0FF',
+        'light-on-tertiary-container': '#1B3053',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF2F6',
+        'light-surface-container': '#E8ECF1',
+        'light-surface-container-high': '#E0E4EA',
+        'light-surface-container-highest': '#D8DCE3',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D0D5DD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B2C7F1',
+        'dark-primary': '#B2C7F1',
+        'dark-on-primary': '#1B3053',
+        'dark-primary-container': '#13294B',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#70D7D2',
+        'dark-on-secondary': '#003735',
+        'dark-secondary-container': '#00504D',
+        'dark-on-secondary-container': '#B0FFFA',
+        'dark-tertiary': '#97ACD5',
+        'dark-on-tertiary': '#1B3053',
+        'dark-tertiary-container': '#33476A',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4B5F84',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col px-page-margin py-gutter-xl gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between pt-gutter-sm">
+      <a href="../tasks/Tasks.html" aria-label="العودة إلى المهام" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">auto_awesome</span>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">مِراس AI</h1>
+      </div>
+      <span class="w-10"></span>
+    </header>
+
+    <main class="flex flex-col gap-gutter-lg pb-gutter-xl">
+
+      <!-- Trust & Grounding Notice -->
+      <section class="rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm">
+          يعمل مِراس AI حصراً على المهام والبيانات التي سجلتها بنفسك، ولا يضيف أو يخترع أي مهام أو إنجازات غير موثقة.
+        </p>
+      </section>
+
+      <!-- Report Type Selection -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">اختر نوع التقرير</h2>
+        <div role="tablist" aria-label="نوع التقرير" class="grid grid-cols-4 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+          <button type="button" role="tab" aria-selected="false" onclick="selectReportType(&#39;يومي&#39;, this)" class="rep-tab py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md">يومي</button>
+          <button type="button" role="tab" aria-selected="true" onclick="selectReportType(&#39;أسبوعي&#39;, this)" class="rep-tab py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-md">أسبوعي</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectReportType(&#39;شهري&#39;, this)" class="rep-tab py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md">شهري</button>
+          <button type="button" role="tab" aria-selected="false" onclick="selectReportType(&#39;نهائي&#39;, this)" class="rep-tab py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md">نهائي</button>
+        </div>
+      </section>
+
+      <!-- Selectable Recorded Tasks -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">المهام الموثقة المشمولة</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">٣ مهام محددة</span>
+        </div>
+
+        <label class="flex items-center gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">فحص أجهزة الحاسب وتحديث بيانات الشبكة</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">٦ ديسمبر • الشبكات والدعم</span>
+          </div>
+        </label>
+
+        <label class="flex items-center gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">تطوير لوحة متابعة تذاكر الصيانة</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">٣ ديسمبر • التطوير</span>
+          </div>
+        </label>
+
+        <label class="flex items-center gap-gutter-sm cursor-pointer">
+          <input type="checkbox" checked class="mt-1 rounded border-light-outline-variant text-light-secondary focus:ring-light-secondary">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">إعداد دليل إجراءات النسخ الاحتياطي</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">١ ديسمبر • التوثيق</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- Live AI Transformation Example -->
+      <section aria-label="نموذج الصياغة الأكاديمية" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-primary">معاينة التحويل الأكاديمي</h2>
+          <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label">مطابق للسجل</span>
+        </div>
+
+        <div class="rounded bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">إدخالك الأصلي:</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            “قمت بفحص أجهزة الحاسب وتحديث بيانات الشبكة.”
+          </p>
+        </div>
+
+        <div class="flex justify-center">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">arrow_downward</span>
+        </div>
+
+        <div class="rounded bg-light-primary-container/50 border border-light-secondary p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">صياغة مِراس AI الأكاديمية:</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+            “المشاركة في فحص الأصول التقنية وتحديث بيانات البنية التحتية للشبكة، مما ساهم في تطوير المهارات العملية في مجال الدعم الفني وإدارة الشبكات.”
+          </p>
+        </div>
+
+        <!-- Extracted Skills -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">المهارات المستخرجة:</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label">الدعم الفني</span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label">إدارة الشبكات</span>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label">توثيق الأصول التقنية</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Generate CTA -->
+      <a href="../report-preview/ReportPreview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded bg-light-primary text-light-on-primary font-label hover:opacity-90 transition duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span id="generateBtnText" data-design-text-token="label-lg">إنشاء التقرير الأسبوعي ومعاينته</span>
+      </a>
+
+    </main>
+
+  </div>
+
+  <script>
+    function selectReportType(type, btn) {
+      document.querySelectorAll('.rep-tab').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'rep-tab py-gutter-sm rounded-sm text-light-on-surface-variant font-label text-label-md';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'rep-tab py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-md';
+      document.getElementById('generateBtnText').textContent = `إنشاء التقرير ال${type} ومعاينته`;
+    }
+  </script>
+
+
+</body></html>

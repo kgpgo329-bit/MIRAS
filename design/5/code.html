@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRAS | مِراس — الحضور والانصراف</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B7A56',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#0D4B33',
+        'warning': '#B86214',
+        'on-warning': '#0A0A0A',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#6E3806',
+        'light-primary': '#13294B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D7E3FF',
+        'light-on-primary-container': '#021B3D',
+        'light-secondary': '#0F7A76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F4F2',
+        'light-on-secondary-container': '#003735',
+        'light-tertiary': '#4B5F84',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF0FF',
+        'light-on-tertiary-container': '#1B3053',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF2F6',
+        'light-surface-container': '#E8ECF1',
+        'light-surface-container-high': '#E0E4EA',
+        'light-surface-container-highest': '#D8DCE3',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D0D5DD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B2C7F1',
+        'dark-primary': '#B2C7F1',
+        'dark-on-primary': '#1B3053',
+        'dark-primary-container': '#13294B',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#70D7D2',
+        'dark-on-secondary': '#003735',
+        'dark-secondary-container': '#00504D',
+        'dark-on-secondary-container': '#B0FFFA',
+        'dark-tertiary': '#97ACD5',
+        'dark-on-tertiary': '#1B3053',
+        'dark-tertiary-container': '#33476A',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4B5F84',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">الحضور والانصراف</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">الأحد، ٦ ديسمبر ٢٠٢٦ • شركة مسار</span>
+      </div>
+      <a href="../attendance-log/AttendanceLog.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">history</span>
+        <span>السجل الكامل</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Real-Time Check-in / Check-out Card -->
+      <section aria-label="تسجيل الحضور والانصراف اليومي" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-success"></span>
+            <span id="statusText" data-design-text-token="title-sm" class="font-title text-title-sm text-on-success-container">تم تسجيل الحضور اليوم</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">٠٢:٤٧ م</span>
+        </div>
+
+        <!-- Live Worked Hours -->
+        <div class="bg-light-surface-container-low rounded-md p-gutter-lg flex items-center justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ساعات العمل اليومية</span>
+            <span id="dailyHours" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">٠٦:٤٥ ساعة</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-left">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">الحضور: <strong class="text-light-on-surface">٠٨:٠٢ ص</strong></span>
+            <span id="checkOutDisplay" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">الانصراف: <strong class="text-light-on-surface">--:--</strong></span>
+          </div>
+        </div>
+
+        <!-- Check-in & Check-out Buttons -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button id="checkInBtn" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span>تسجيل الحضور</span>
+          </button>
+          <button id="checkOutBtn" type="button" onclick="recordCheckOut()" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span>تسجيل الانصراف</span>
+          </button>
+        </div>
+
+        <div id="attendanceFeedback" class="hidden rounded bg-success-container text-on-success-container px-gutter-md py-gutter-sm text-body-sm flex items-center gap-gutter-sm" role="status">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm">تم تسجيل انصرافك بنجاح واحتساب ٦ ساعات و ٤٥ دقيقة لليوم.</span>
+        </div>
+      </section>
+
+      <!-- Visual Progress Toward Customizable University Hours -->
+      <section aria-label="تقدم الساعات المطلوبة" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">تقدم ساعات التدريب</h2>
+          <button type="button" onclick="openHoursModal()" class="inline-flex items-center gap-gutter-xs text-light-secondary font-label text-label-sm hover:underline">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit</span>
+            <span>تخصيص (<span id="targetHoursLabel" class="tabular-nums">٢٤٠</span> س)</span>
+          </button>
+        </div>
+
+        <div class="flex items-baseline justify-between">
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-primary tabular-nums">١٤٢</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">من أصل <span id="targetHoursText">٢٤٠</span> ساعة</span>
+          </div>
+          <span id="percentText" data-design-text-token="title-md" class="font-title text-title-md text-light-secondary tabular-nums">٥٩٪</span>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-light-surface-container-low overflow-hidden" role="progressbar" aria-valuenow="59" aria-valuemin="0" aria-valuemax="100">
+          <div id="progressBar" class="h-full bg-light-secondary rounded-full transition duration-surface-enter" style="width: 59%"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <div class="bg-light-surface-container-low rounded p-gutter-sm flex flex-col items-center text-center">
+            <span data-design-text-token="title-md" id="remainingHours" class="font-title text-title-md text-light-primary tabular-nums">٩٨ س</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">المتبقية</span>
+          </div>
+          <div class="bg-warning-container rounded p-gutter-sm flex flex-col items-center text-center">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-warning-container tabular-nums">٢</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">أيام تأخير</span>
+          </div>
+          <div class="bg-light-error-container rounded p-gutter-sm flex flex-col items-center text-center">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-error-container tabular-nums">١</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-error-container">أيام غياب</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Attendance Preview -->
+      <section aria-label="آخر أيام الحضور" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">سجل الأيام الأخيرة</h2>
+          <a href="../attendance-log/AttendanceLog.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">عرض السجل</a>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+          <div class="p-gutter-md flex items-center justify-between">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">الخميس، ٣ ديسمبر</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">٠٨:٠٠ ص — ٠٤:٠٠ م • ٨:٠٠ س</span>
+            </div>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label">حضور منتظم</span>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">الأربعاء، ٢ ديسمبر</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">٠٨:٢٥ ص — ٠٤:٠٠ م • ٧:٣٥ س</span>
+            </div>
+            <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label">تأخير ٢٥ د</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Customize Hours Modal -->
+    <div id="hoursModal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-end justify-center p-gutter-md">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-lg p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">تخصيص ساعات التدريب المطلوبة</h3>
+        <input id="customHoursInput" type="number" value="240" min="40" max="1000" class="w-full rounded border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md tabular-nums">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="closeHoursModal()" class="py-gutter-sm rounded border border-light-outline-variant text-light-on-surface font-label">إلغاء</button>
+          <button type="button" onclick="applyCustomHours()" class="py-gutter-sm rounded bg-light-primary text-light-on-primary font-label">حفظ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-40 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../home/HomeCalendar.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">الرئيسية</span>
+        </a>
+        <a href="../attendance/Attendance.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">الحضور</span>
+        </a>
+        <a href="../tasks/Tasks.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">المهام</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function recordCheckOut() {
+      document.getElementById('checkOutDisplay').innerHTML = 'الانصراف: <strong class="text-light-on-surface">٠٢:٤٧ م</strong>';
+      document.getElementById('statusText').textContent = 'اكتمل دوام اليوم';
+      document.getElementById('checkOutBtn').disabled = true;
+      document.getElementById('checkOutBtn').className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-md px-gutter-md rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg opacity-60 cursor-not-allowed';
+      document.getElementById('attendanceFeedback').classList.remove('hidden');
+    }
+    function openHoursModal() { document.getElementById('hoursModal').classList.remove('hidden'); }
+    function closeHoursModal() { document.getElementById('hoursModal').classList.add('hidden'); }
+    function applyCustomHours() {
+      const target = Math.max(40, parseInt(document.getElementById('customHoursInput').value || '240', 10));
+      const completed = 142;
+      const pct = Math.min(100, Math.round((completed / target) * 100));
+      const rem = Math.max(0, target - completed);
+      document.getElementById('targetHoursLabel').textContent = target;
+      document.getElementById('targetHoursText').textContent = target;
+      document.getElementById('percentText').textContent = pct + '٪';
+      document.getElementById('remainingHours').textContent = rem + ' س';
+      document.getElementById('progressBar').style.width = pct + '%';
+      closeHoursModal();
+    }
+  </script>
+
+
+</body></html>

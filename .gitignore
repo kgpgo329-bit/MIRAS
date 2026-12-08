@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local environment secrets (keep .env.local.example)
+.env.local
+.env.*.local
+
+# TypeScript incremental build info
+tsconfig.tsbuildinfo
+
+# Private keys & service account secrets
+*.pem
+*.key
+*serviceAccount*.json
+*firebase-adminsdk*.json

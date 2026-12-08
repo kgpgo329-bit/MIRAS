@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRAS | مِراس — الرئيسية والتقويم</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B7A56',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4EC',
+        'on-success-container': '#0D4B33',
+        'warning': '#B86214',
+        'on-warning': '#0A0A0A',
+        'warning-container': '#FFF0E0',
+        'on-warning-container': '#6E3806',
+        'light-primary': '#13294B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D7E3FF',
+        'light-on-primary-container': '#021B3D',
+        'light-secondary': '#0F7A76',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2F4F2',
+        'light-on-secondary-container': '#003735',
+        'light-tertiary': '#4B5F84',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECF0FF',
+        'light-on-tertiary-container': '#1B3053',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF2F6',
+        'light-surface-container': '#E8ECF1',
+        'light-surface-container-high': '#E0E4EA',
+        'light-surface-container-highest': '#D8DCE3',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D0D5DD',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B2C7F1',
+        'dark-primary': '#B2C7F1',
+        'dark-on-primary': '#1B3053',
+        'dark-primary-container': '#13294B',
+        'dark-on-primary-container': '#D7E3FF',
+        'dark-secondary': '#70D7D2',
+        'dark-on-secondary': '#003735',
+        'dark-secondary-container': '#00504D',
+        'dark-on-secondary-container': '#B0FFFA',
+        'dark-tertiary': '#97ACD5',
+        'dark-on-tertiary': '#1B3053',
+        'dark-tertiary-container': '#33476A',
+        'dark-on-tertiary-container': '#ECF0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4B5F84',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between">
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">الأحد، ٦ ديسمبر ٢٠٢٦</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">أهلاً، سارة العتيبي</h1>
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-sm text-light-secondary" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">شركة مسار للحلول الرقمية</span>
+        </div>
+      </div>
+      <a href="../training-setup/TrainingSetup.html" aria-label="إعدادات التدريب" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-primary hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Training Day Alert Banner -->
+      <section aria-label="تنبيهات الأيام التدريبية" class="rounded-md bg-warning-container border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-on-warning-container shrink-0" aria-hidden="true">notifications_active</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-warning-container">موعد تسليم التقرير الأسبوعي</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">باقي يومان على تسليم تقرير الأسبوع الثامن</span>
+          </div>
+        </div>
+        <a href="../ai-assistant/MirasAI.html" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-on-warning-container font-label text-label-sm shrink-0">تجهيز</a>
+      </section>
+
+      <!-- Training Progress Summary -->
+      <section aria-label="ملخص التقدم في التدريب" class="bg-light-primary text-light-on-primary rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container">ملخص التقدم في التدريب</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-dark-secondary tabular-nums">٥٩٪</span>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-light-tertiary overflow-hidden" role="progressbar" aria-valuenow="59" aria-valuemin="0" aria-valuemax="100">
+          <div class="h-full bg-dark-secondary rounded-full" style="width: 59%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <div class="bg-light-tertiary/30 rounded px-gutter-md py-gutter-sm flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">الساعات المنجزة</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary tabular-nums">١٤٢ ساعة</span>
+          </div>
+          <div class="bg-light-tertiary/30 rounded px-gutter-md py-gutter-sm flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">الساعات المتبقية</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-primary tabular-nums">٩٨ ساعة</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions Row -->
+      <section aria-label="إجراءات سريعة" class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="openQuickModal(&#39;موعد تدريبي&#39;)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-sm flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container-low transition duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">event_available</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">إضافة موعد</span>
+        </button>
+        <a href="../add-task/AddTask.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-sm flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container-low transition duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">add_task</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">إضافة مهمة</span>
+        </a>
+        <button type="button" onclick="openQuickModal(&#39;تاريخ تسليم&#39;)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md py-gutter-md px-gutter-sm flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container-low transition duration-state-change">
+          <span class="material-symbols-outlined text-title-lg text-warning" aria-hidden="true">flag</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">تاريخ التسليم</span>
+        </button>
+      </section>
+
+      <!-- Interactive Monthly Calendar -->
+      <section aria-label="التقويم الشهري" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">ديسمبر ٢٠٢٦</h2>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" aria-label="الشهر السابق" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+            <button type="button" aria-label="الشهر التالي" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekdays -->
+        <div class="grid grid-cols-7 text-center text-label-sm text-light-on-surface-variant font-label">
+          <span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span><span>سبت</span>
+        </div>
+
+        <!-- Calendar Days -->
+        <div id="calendarGrid" class="grid grid-cols-7 gap-gutter-xs text-center tabular-nums">
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">٢٩</span>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">٣٠</span>
+          <button type="button" onclick="selectDay(1)" class="cal-day py-gutter-xs rounded text-body-sm bg-success-container text-on-success-container font-label">١</button>
+          <button type="button" onclick="selectDay(2)" class="cal-day py-gutter-xs rounded text-body-sm bg-success-container text-on-success-container font-label">٢</button>
+          <button type="button" onclick="selectDay(3)" class="cal-day py-gutter-xs rounded text-body-sm bg-success-container text-on-success-container font-label">٣</button>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">٤</span>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">٥</span>
+
+          <button type="button" onclick="selectDay(6)" class="cal-day py-gutter-xs rounded text-body-sm bg-light-primary text-light-on-primary font-title ring-2 ring-light-secondary">٦</button>
+          <button type="button" onclick="selectDay(7)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">٧</button>
+          <button type="button" onclick="selectDay(8)" class="cal-day py-gutter-xs rounded text-body-sm bg-warning-container text-on-warning-container font-label">٨</button>
+          <button type="button" onclick="selectDay(9)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">٩</button>
+          <button type="button" onclick="selectDay(10)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">١٠</button>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">١١</span>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">١٢</span>
+
+          <button type="button" onclick="selectDay(13)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">١٣</button>
+          <button type="button" onclick="selectDay(14)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">١٤</button>
+          <button type="button" onclick="selectDay(15)" class="cal-day py-gutter-xs rounded text-body-sm bg-light-secondary-container text-light-on-secondary-container font-label">١٥</button>
+          <button type="button" onclick="selectDay(16)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">١٦</button>
+          <button type="button" onclick="selectDay(17)" class="cal-day py-gutter-xs rounded text-body-sm hover:bg-light-surface-container-low text-light-on-surface">١٧</button>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">١٨</span>
+          <span class="py-gutter-xs text-body-sm text-light-on-surface-variant">١٩</span>
+        </div>
+
+        <!-- Selected Day Details -->
+        <div id="dayDetailBox" class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span id="dayDetailTitle" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">اليوم — الأحد ٦ ديسمبر</span>
+            <span id="dayDetailDesc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">اجتماع المراجعة الأسبوعي مع م. خالد المنصور (١٠:٣٠ ص)</span>
+          </div>
+          <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">يوم تدريبي</span>
+        </div>
+      </section>
+
+      <!-- Upcoming Tasks & Appointments -->
+      <section aria-label="المهام والمواعيد القادمة" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">المهام والمواعيد القادمة</h2>
+          <a href="../tasks/Tasks.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">عرض الكل</a>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">تسليم التقرير الأسبوعي الثامن</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">الثلاثاء ٨ ديسمبر • عبر بوابة الجامعة</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label shrink-0">قريباً</span>
+        </div>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+            </span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">تقييم منتصف الفصل التدريبي</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">الثلاثاء ١٥ ديسمبر • ١١:٠٠ صباحاً</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label shrink-0">موعد</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Quick Add Modal -->
+    <div id="quickModal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-end justify-center p-gutter-md">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-lg p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h3 id="modalTitle" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">إضافة موعد تدريبي</h3>
+          <button type="button" onclick="closeQuickModal()" aria-label="إغلاق" class="text-light-on-surface-variant">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <input type="text" placeholder="العنوان (مثال: اجتماع مع المشرف الأكاديمي)" class="w-full rounded border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md">
+        <input type="date" value="2026-12-10" class="w-full rounded border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md tabular-nums">
+        <button type="button" onclick="closeQuickModal()" class="w-full py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">حفظ في التقويم</button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="التنقل الرئيسي" class="fixed bottom-0 inset-x-0 z-40 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../home/HomeCalendar.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">الرئيسية</span>
+        </a>
+        <a href="../attendance/Attendance.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">الحضور</span>
+        </a>
+        <a href="../tasks/Tasks.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">المهام</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const dayDetails = {
+      1: ['الثلاثاء ١ ديسمبر', 'تم إتمام ٨ ساعات تدريبية — صيانة أجهزة المعمل'],
+      2: ['الأربعاء ٢ ديسمبر', 'تم إتمام ٨ ساعات تدريبية — توثيق تذاكر الدعم'],
+      3: ['الخميس ٣ ديسمبر', 'تم إتمام ٧.٥ ساعات تدريبية — تحديث الشبكة'],
+      6: ['اليوم — الأحد ٦ ديسمبر', 'اجتماع المراجعة الأسبوعي مع م. خالد المنصور (١٠:٣٠ ص)'],
+      8: ['الثلاثاء ٨ ديسمبر', 'موعد تسليم التقرير الأسبوعي الثامن'],
+      15: ['الثلاثاء ١٥ ديسمبر', 'تقييم منتصف الفصل التدريبي — ١١:٠٠ صباحاً']
+    };
+    function selectDay(day) {
+      const info = dayDetails[day] || [`يوم ${day} ديسمبر`, 'لا توجد مواعيد مسجلة في هذا اليوم بعد'];
+      document.getElementById('dayDetailTitle').textContent = info[0];
+      document.getElementById('dayDetailDesc').textContent = info[1];
+    }
+    function openQuickModal(type) {
+      document.getElementById('modalTitle').textContent = `إضافة ${type}`;
+      document.getElementById('quickModal').classList.remove('hidden');
+    }
+    function closeQuickModal() {
+      document.getElementById('quickModal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>
