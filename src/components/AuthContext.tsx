@@ -1,8 +1,9 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut as firebaseSignOut, type User } from "firebase/auth";
+import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth, isFirebaseConfigured } from "@/lib/firebase/client";
+import { signOutAccount } from "@/lib/firebase/authService";
 import { getUserProfile } from "@/lib/firebase/firestore";
 import type { UserProfile } from "@/types/miras";
 
@@ -63,7 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async () => {
     if (!auth) return;
-    await firebaseSignOut(auth);
+    await signOutAccount(auth);
     setUser(null);
     setProfile(null);
   }, []);

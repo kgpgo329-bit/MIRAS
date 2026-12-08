@@ -2,44 +2,23 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  GoogleAuthProvider,
-  createUserWithEmailAndPassword,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-} from "firebase/auth";
 import { AppShell } from "@/components/AppShell";
 import { useAuth } from "@/components/AuthContext";
 import { BackHeader } from "@/components/BackHeader";
 import { MaterialIcon } from "@/components/MaterialIcon";
 import { MirasLogoMark } from "@/components/MirasLogo";
 import { StatusFeedback } from "@/components/StatusFeedback";
+import {
+  getFirebaseAuthErrorCode,
+  getFirebaseAuthErrorMessage,
+  normalizeAuthEmail,
+  sendPasswordReset,
+  signInWithEmail,
+  signInWithGoogle,
+  signUpWithEmail,
+} from "@/lib/firebase/authService";
 import { auth, isFirebaseConfigured } from "@/lib/firebase/client";
 import { getUserProfile } from "@/lib/firebase/firestore";
-
-function getFirebaseAuthErrorMessage(code: string): string {
-  switch (code) {
-    case "auth/invalid-email":
-      return "صيغة البريد الإلكتروني غير صحيحة.";
-    case "auth/user-not-found":
-    case "auth/wrong-password":
-    case "auth/invalid-credential":
-      return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-    case "auth/email-already-in-use":
-      return "هذا البريد الإلكتروني مسجل مسبقاً. يمكنك تسجيل الدخول مباشرة.";
-    case "auth/weak-password":
-      return "يجب أن تتكون كلمة المرور من ٦ أحرف على الأقل.";
-    case "auth/too-many-requests":
-      return "تم تجاوز عدد المحاولات المسموح به. يرجى المحاولة لاحقاً.";
-    case "auth/popup-closed-by-user":
-      return "تم إغلاق نافذة تسجيل الدخول قبل إتمام العملية.";
-    case "auth/operation-not-allowed":
-      return "طريقة الدخول هذه غير مفعّلة في إعدادات مشروع Firebase.";
-    default:
-      return "تعذر إتمام العملية. يرجى التحقق من اتصالك والمحاولة مجدداً.";
-  }
-}
 
 function LoginContent() {
   const router = useRouter();
@@ -63,19 +42,32 @@ function LoginContent() {
   }, [searchParams]);
 
   useEffect(() => {
-    if (loading || !user) return;
+    if (loading || !user || isSubmitting) return;
     if (profile?.onboardingCompleted) {
       router.replace("/home");
     } else {
       router.replace("/training-setup");
     }
-  }, [loading, user, profile, router]);
+  }, [loading, user, profile, isSubmitting, router]);
+
+  function switchMode(nextMode: "login" | "signup") {
+    if (nextMode === mode) return;
+    setMode(nextMode);
+    setPassword("");
+    setConfirmPassword("");
+    setShowPassword(false);
+    setFeedback(null);
+  }
 
   async function routeAfterAuth(uid: string) {
-    const existing = await getUserProfile(uid);
-    if (existing?.onboardingCompleted) {
-      router.replace("/home");
-    } else {
+    try {
+      const existing = await getUserProfile(uid);
+      if (existing?.onboardingCompleted) {
+        router.replace("/home");
+      } else {
+        router.replace("/training-setup");
+      }
+    } catch {
       router.replace("/training-setup");
     }
   }
@@ -92,8 +84,8 @@ function LoginContent() {
       return;
     }
 
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !password) {
+    const normalizedEmail = normalizeAuthEmail(email);
+    if (!normalizedEmail || !password) {
       setFeedback({
         variant: "error",
         message: "يرجى إدخال البريد الإلكتروني وكلمة المرور.",
@@ -113,26 +105,23 @@ function LoginContent() {
     setFeedback(null);
 
     try {
-      if (mode === "signup") {
-        const cred = await createUserWithEmailAndPassword(auth, trimmedEmail, password);
-        setFeedback({
-          variant: "success",
-          message: "تم إنشاء حسابك بنجاح! جارٍ نقلك لإعداد ملف التدريب...",
-        });
-        await routeAfterAuth(cred.user.uid);
-      } else {
-        const cred = await signInWithEmailAndPassword(auth, trimmedEmail, password);
-        setFeedback({
-          variant: "success",
-          message: "تم تسجيل الدخول بنجاح! جارٍ تحميل بياناتك...",
-        });
-        await routeAfterAuth(cred.user.uid);
-      }
+      const cred =
+        mode === "signup"
+          ? await signUpWithEmail(auth, normalizedEmail, password)
+          : await signInWithEmail(auth, normalizedEmail, password);
+
+      setFeedback({
+        variant: "success",
+        message:
+          mode === "signup"
+            ? "تم إنشاء حسابك بنجاح! جارٍ نقلك لإعداد ملف التدريب..."
+            : "تم تسجيل الدخول بنجاح! جارٍ تحميل بياناتك...",
+      });
+
+      await routeAfterAuth(cred.user.uid);
     } catch (err: unknown) {
-      const code =
-        typeof err === "object" && err !== null && "code" in err
-          ? String((err as { code: string }).code)
-          : "";
+      const code = getFirebaseAuthErrorCode(err);
+      console.error("[MIRAS_AUTH_ERROR]", { mode, code: code || "unknown" });
       setFeedback({
         variant: "error",
         message: getFirebaseAuthErrorMessage(code),
@@ -150,8 +139,8 @@ function LoginContent() {
       });
       return;
     }
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail) {
+    const normalizedEmail = normalizeAuthEmail(email);
+    if (!normalizedEmail) {
       setFeedback({
         variant: "warning",
         message: "أدخل بريدك الإلكتروني أولاً ثم اضغط على استعادة كلمة المرور.",
@@ -160,16 +149,14 @@ function LoginContent() {
     }
 
     try {
-      await sendPasswordResetEmail(auth, trimmedEmail);
+      await sendPasswordReset(auth, normalizedEmail);
       setFeedback({
         variant: "success",
         message: "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.",
       });
     } catch (err: unknown) {
-      const code =
-        typeof err === "object" && err !== null && "code" in err
-          ? String((err as { code: string }).code)
-          : "";
+      const code = getFirebaseAuthErrorCode(err);
+      console.error("[MIRAS_AUTH_RESET_ERROR]", { code: code || "unknown" });
       setFeedback({
         variant: "error",
         message: getFirebaseAuthErrorMessage(code),
@@ -190,14 +177,11 @@ function LoginContent() {
     setIsSubmitting(true);
     setFeedback(null);
     try {
-      const provider = new GoogleAuthProvider();
-      const cred = await signInWithPopup(auth, provider);
+      const cred = await signInWithGoogle(auth);
       await routeAfterAuth(cred.user.uid);
     } catch (err: unknown) {
-      const code =
-        typeof err === "object" && err !== null && "code" in err
-          ? String((err as { code: string }).code)
-          : "";
+      const code = getFirebaseAuthErrorCode(err);
+      console.error("[MIRAS_GOOGLE_AUTH_ERROR]", { code: code || "unknown" });
       setFeedback({
         variant: "error",
         message: getFirebaseAuthErrorMessage(code),
@@ -244,10 +228,7 @@ function LoginContent() {
             type="button"
             role="tab"
             aria-selected={mode === "login"}
-            onClick={() => {
-              setMode("login");
-              setFeedback(null);
-            }}
+            onClick={() => switchMode("login")}
             className={`py-gutter-sm rounded-sm font-label text-label-md transition duration-state-change ${
               mode === "login"
                 ? "bg-light-surface-container-lowest text-light-primary"
@@ -260,10 +241,7 @@ function LoginContent() {
             type="button"
             role="tab"
             aria-selected={mode === "signup"}
-            onClick={() => {
-              setMode("signup");
-              setFeedback(null);
-            }}
+            onClick={() => switchMode("signup")}
             className={`py-gutter-sm rounded-sm font-label text-label-md transition duration-state-change ${
               mode === "signup"
                 ? "bg-light-surface-container-lowest text-light-primary"
@@ -275,6 +253,7 @@ function LoginContent() {
         </div>
 
         <form
+          key={mode}
           onSubmit={handleSubmit}
           className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg"
         >
@@ -286,7 +265,7 @@ function LoginContent() {
           )}
 
           {/* Email */}
-          <label className="flex flex-col gap-gutter-xs w-full">
+          <label htmlFor={`email-${mode}`} className="flex flex-col gap-gutter-xs w-full">
             <span className="font-label text-label-md text-light-on-surface">
               البريد الجامعي
             </span>
@@ -296,12 +275,14 @@ function LoginContent() {
                 className="absolute right-3 text-light-on-surface-variant text-title-md pointer-events-none"
               />
               <input
+                id={`email-${mode}`}
+                name="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@university.edu.sa"
                 inputMode="email"
-                autoComplete="email"
+                autoComplete={mode === "signup" ? "email" : "username"}
                 required
                 className="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pr-10 pl-gutter-md py-gutter-md text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-secondary focus:ring-1 focus:ring-light-secondary focus:outline-none"
               />
@@ -312,7 +293,7 @@ function LoginContent() {
           <div className="flex flex-col gap-gutter-xs w-full">
             <div className="flex items-center justify-between">
               <label
-                htmlFor="passwordInput"
+                htmlFor={`password-${mode}`}
                 className="font-label text-label-md text-light-on-surface"
               >
                 كلمة المرور
@@ -333,7 +314,8 @@ function LoginContent() {
                 className="absolute right-3 text-light-on-surface-variant text-title-md pointer-events-none"
               />
               <input
-                id="passwordInput"
+                id={`password-${mode}`}
+                name="password"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -359,7 +341,7 @@ function LoginContent() {
 
           {/* Confirm Password (Signup only) */}
           {mode === "signup" && (
-            <label className="flex flex-col gap-gutter-xs w-full">
+            <label htmlFor="confirm-password-signup" className="flex flex-col gap-gutter-xs w-full">
               <span className="font-label text-label-md text-light-on-surface">
                 تأكيد كلمة المرور
               </span>
@@ -369,6 +351,8 @@ function LoginContent() {
                   className="absolute right-3 text-light-on-surface-variant text-title-md pointer-events-none"
                 />
                 <input
+                  id="confirm-password-signup"
+                  name="confirmPassword"
                   type={showPassword ? "text" : "password"}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -428,10 +412,7 @@ function LoginContent() {
           {mode === "login" ? "طالب جديد في التدريب التعاوني؟ " : "لديك حساب بالفعل؟ "}
           <button
             type="button"
-            onClick={() => {
-              setMode((prev) => (prev === "login" ? "signup" : "login"));
-              setFeedback(null);
-            }}
+            onClick={() => switchMode(mode === "login" ? "signup" : "login")}
             className="font-title text-light-secondary hover:underline"
           >
             {mode === "login" ? "إنشاء حساب جديد" : "تسجيل الدخول"}
