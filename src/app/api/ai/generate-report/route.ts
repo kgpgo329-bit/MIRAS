@@ -7,6 +7,8 @@ import {
 } from "@/lib/server/firebaseAuthVerify";
 import { GeminiServiceError, generateGroundedJson } from "@/lib/server/gemini";
 
+export const maxDuration = 60;
+
 interface GenerateReportBody {
   reportType?: string;
   taskIds?: string[];
